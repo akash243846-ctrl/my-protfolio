@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ==========================================================================
+   DUAL ARCHITECTURAL THEME TOKENS
+   Default: Sophisticated Dark Charcoal + Off-White + Electric Blue & Violet
+   Toggled via Pull Cord: Warm Editorial Stone (inspired by therishithakor.com)
+   ========================================================================== */
+:root,
+html[data-mode="dark"] {
+  --bg: #141316;
+  --bg-elevated: #1c1a20;
+  --surface: #211f26;
+  --surface-2: #2b2832;
+  --panel: #19171d;
+  --ink: #ebe7e2;
+  --ink-rgb: 235, 231, 226;
+  --muted: #9b97a3;
+  --subtle: #696472;
+  --line: rgba(235, 231, 226, 0.12);
+  --btn-bg: #ebe7e2;
+  --btn-fg: #141316;
+  --hero-grad: radial-gradient(120% 90% at 64% 30%, #222029 0%, #16151a 52%, #0e0d11 100%);
+  --wall-bg: #1a191e;
+  --wall-hi: #232129;
+  --casing: #2f2c36;
+  --baseboard: #25222a;
+  --floor-1: #231e1b;
+  --floor-2: #121012;
+  --story-bg: #17161b;
+  --story-line: rgba(235, 231, 226, 0.03);
+  --card-surface: #1d1b22;
+  --accent-blue: #60a5fa;
+  --accent-violet: #a78bfa;
+  --cord-shadow: 0.52;
+}
+
+html[data-mode="light"] {
+  --bg: #e8e4e0;
+  --bg-elevated: #f1ede9;
+  --surface: #ded8d4;
+  --surface-2: #d3cbc8;
+  --panel: #f3f0ec;
+  --ink: #1a1818;
+  --ink-rgb: 26, 24, 24;
+  --muted: #766b6b;
+  --subtle: #a89b9b;
+  --line: rgba(26, 24, 24, 0.14);
+  --btn-bg: #1a1818;
+  --btn-fg: #e8e4e0;
+  --hero-grad: radial-gradient(120% 90% at 62% 30%, #eeeae6 0%, #e8e4e0 48%, #d8cdca 100%);
+  --wall-bg: #dad4cf;
+  --wall-hi: #e4dfdb;
+  --casing: #f3f0ed;
+  --baseboard: #eae6e2;
+  --floor-1: #c2ae98;
+  --floor-2: #a8937e;
+  --story-bg: #f4f1ee;
+  --story-line: rgba(26, 24, 24, 0.032);
+  --card-surface: #f3f0ec;
+  --accent-blue: #2563eb;
+  --accent-violet: #7c3aed;
+  --cord-shadow: 0.22;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(var(--ink-rgb), 0.18);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(96, 165, 250, 0.55);
+  }
+}
+
+/* View Transitions smooth crossfade when pulling the cord */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Fluted Vertical Door Texture */
+.door-fluted {
+  background-image:
+    linear-gradient(100deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0) 32%, rgba(0, 0, 0, 0.26) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.045) 0px,
+      rgba(255, 255, 255, 0.045) 2px,
+      rgba(0, 0, 0, 0.14) 2px,
+      rgba(0, 0, 0, 0.14) 7px
+    );
+}
+
+/* Brushed Brass Plaque */
+.brass-plaque {
+  background: linear-gradient(135deg, #e5cf94 0%, #c8a85c 45%, #a8873d 75%, #dfc47e 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 3px 10px rgba(0, 0, 0, 0.38);
+}
+
+/* Subtle diagonal texture for Story section */
+.story-diagonal-bg {
+  background-color: var(--story-bg);
+  background-image: repeating-linear-gradient(
+    42deg,
+    var(--story-line) 0px,
+    var(--story-line) 1px,
+    transparent 1px,
+    transparent 14px
+  );
+}
+
+/* Editorial subtle grain */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.025'/%3E%3C/svg%3E");
+}
+
+/* 3D Helpers */
+.perspective-1400 {
+  perspective: 1400px;
+}
+.perspective-1200 {
+  perspective: 1200px;
+}
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
