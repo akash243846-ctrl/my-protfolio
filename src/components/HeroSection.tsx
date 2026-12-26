@@ -289,7 +289,7 @@ export function HeroSection({ ready, onOpenAbilityCard }: HeroSectionProps) {
                 onOpenAbilityCard();
               }}
               data-cursor="3D CARD"
-              className="group relative z-10 mb-5 flex h-[240px] w-full max-w-[300px] cursor-pointer items-end justify-center sm:mb-8 sm:h-[360px] sm:max-w-[420px] lg:mb-12 lg:h-[min(66vh,485px)] lg:max-w-[520px]"
+              className="group relative z-10 mb-5 flex h-[255px] w-full max-w-[300px] cursor-pointer items-end justify-center sm:mb-8 sm:h-[375px] sm:max-w-[420px] lg:mb-12 lg:h-[min(68vh,505px)] lg:max-w-[520px]"
             >
               {/* Subtle soft studio rim aura behind full-color portrait */}
               <div
@@ -300,8 +300,8 @@ export function HeroSection({ ready, onOpenAbilityCard }: HeroSectionProps) {
               <img
                 src={akashCutout}
                 alt="Akash Singh — AI-Based Web Developer"
-                width={472}
-                height={418}
+                width={840}
+                height={1093}
                 fetchPriority="high"
                 decoding="async"
                 style={{
